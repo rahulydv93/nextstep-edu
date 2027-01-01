@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">NextStepEdu</string>
+    <string name="brand_tagline">Your Education. Your Career. Your Next Step.</string>
+    <string name="hero_headline">Find Your Right College.\nBuild Your Future.</string>
+    <string name="hero_subtitle">Explore Indian colleges, entrance exams, placements, scholarships &amp; career paths — trusted guidance for students and parents.</string>
+    <string name="search_placeholder">Search colleges, courses, exams…</string>
+    <string name="demo_data_notice">Sample / demo data shown for exploration. Official fees, dates &amp; placement stats are cited by source year where available.</string>
+    <string name="ai_firebase_notice">Powered by live AI guidance — ask about Class 10 streams, college ROI, entrance exams, or scholarships. Always verify final dates and fees on official portals.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_colleges">Colleges</string>
+    <string name="nav_exams">Exams</string>
+    <string name="nav_careers">Careers</string>
+    <string name="nav_dashboard">Dashboard</string>
+</resources>

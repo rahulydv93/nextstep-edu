@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextStepEdu — Your Education. Your Career. Your Next Step.</title>
+  <meta name="description" content="Explore 64+ top Indian colleges, entrance exams, Class 10 stream selector, rank checker, ROI calculator, and 1-on-1 counselling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="NextStepEdu Home">
+        <span class="brand-mark">N</span>
+        <span class="brand-text">NextStep<span>Edu</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">Menu</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#colleges">Colleges</a>
+        <a href="#stream-quiz">Stream Quiz</a>
+        <a href="#rank-checker">Rank Checker</a>
+        <a href="#roi-calculator">ROI Calculator</a>
+        <a href="#exams">Exams</a>
+        <a href="#upi-booking" class="nav-cta">Book via UPI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge-light">Your Education. Your Career. Your Next Step.</span>
+          <h1>Find Your Right College.<br />Build Your Future.</h1>
+          <p class="hero-sub">
+            Discover top Indian colleges, compare estimated fees and placements, choose your Class 10 stream, and book 1-on-1 guidance — built for students and parents.
+          </p>
+          <form class="hero-search" id="heroSearchForm">
+            <input type="search" id="heroSearchInput" placeholder="Search IIT, AIIMS, NIT, MBA, Law, city or exam..." aria-label="Search colleges" />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+          <div class="hero-stats">
+            <div class="stat-pill"><strong id="statColleges">64+</strong> Colleges</div>
+            <div class="stat-pill"><strong>10</strong> Core Exams</div>
+            <div class="stat-pill"><strong>Class 10–PG</strong> Guidance</div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Smart Student Tools</h3>
+          <div class="tool-list">
+            <a class="tool-item" href="#stream-quiz">
+              <span class="tool-dot dot-emerald"></span>
+              <div>
+                <strong>Class 10 Stream Selector</strong>
+                <small>6-question quiz comparing PCM, PCB, Commerce, Arts &amp; Diploma</small>
+              </div>
+            </a>
+            <a class="tool-item" href="#rank-checker">
+              <span class="tool-dot dot-blue"></span>
+              <div>
+                <strong>Rank &amp; Eligibility Checker</strong>
+                <small>Estimated Dream, Target &amp; Safe college shortlist</small>
+              </div>
+            </a>
+            <a class="tool-item" href="#roi-calculator">
+              <span class="tool-dot dot-amber"></span>
+              <div>
+                <strong>Cost &amp; ROI Calculator</strong>
+                <small>Net fees, estimated monthly EMI &amp; 5-year payback</small>
+              </div>
+            </a>
+            <a class="tool-item" href="#upi-booking">
+              <span class="tool-dot dot-purple"></span>
+              <div>
+                <strong>1-on-1 Counselling via UPI</strong>
+                <small>Pay using GPay, PhonePe, Paytm, or BHIM</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notice -->
+    <div class="container">
+      <p class="notice-banner">
+        Reference Notice: Fees, cutoff bands, and placement packages shown below are illustrative demo estimates for exploration. Always confirm final details directly on official institute and exam portals.
+      </p>
+    </div>
+
+    <!-- College Finder -->
+    <section class="section" id="colleges">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>College Finder</h2>
+            <p class="muted">Explore premier IITs, NITs, IIITs, Medical, Management, Law, Govt &amp; Private universities across India.</p>
+          </div>
+          <span class="count-badge" id="collegeCount">64 colleges</span>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="collegeSearch" class="input" placeholder="Filter by name, city, state, course, or exam..." aria-label="Filter colleges" />
+          <div class="chips" id="categoryChips"></div>
+        </div>
+
+        <div class="college-grid" id="collegeGrid"></div>
+      </div>
+    </section>
+
+    <!-- Class 10 Stream Selector -->
+    <section class="section section-alt" id="stream-quiz">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="badge-emerald">FOR CLASS 10 STUDENTS</span>
+            <h2>Class 10 Stream Selector Quiz</h2>
+            <p class="muted">Answer 6 quick questions to see which stream best matches your strengths and goals.</p>
+          </div>
+        </div>
+        <div class="card card-lg" id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- Rank & Eligibility Checker -->
+    <section class="section" id="rank-checker">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Rank &amp; Eligibility Checker</h2>
+            <p class="muted">Check estimated Dream, Target, and Safe colleges from our directory (reference estimate only).</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="form-grid">
+              <label class="field">
+                <span>Entrance Exam</span>
+                <select id="rcExam" class="input">
+                  <option value="JEE Main">JEE Main (Percentile)</option>
+                  <option value="JEE Advanced">JEE Advanced (AIR Rank)</option>
+                  <option value="NEET UG">NEET UG (Score / 720)</option>
+                  <option value="CAT">CAT (Percentile)</option>
+                  <option value="CUET">CUET (Percentile)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Category</span>
+                <select id="rcCategory" class="input">
+                  <option value="General">General</option>
+                  <option value="EWS">EWS</option>
+                  <option value="OBC-NCL">OBC-NCL</option>
+                  <option value="SC">SC</option>
+                  <option value="ST">ST</option>
+                </select>
+              </label>
+              <label class="field">
+                <span id="rcInputLabel">Percentile (0 – 100)</span>
+                <input id="rcScore" type="number" step="0.1" class="input" placeholder="e.g. 96.5" />
+              </label>
+              <button id="rcSubmit" type="button" class="btn btn-primary btn-full">Check Estimated Matches</button>
+            </div>
+          </div>
+          <div class="card" id="rcResults">
+            <p class="muted">Enter your exam score or percentile to preview estimated Dream, Target, and Safe college options.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cost & ROI Calculator -->
+    <section class="section section-alt" id="roi-calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Cost &amp; ROI Calculator</h2>
+            <p class="muted">Estimate total degree cost, monthly education loan EMI, payback period, and 5-year earnings.</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <label class="field">
+              <span>Quick Fill from College</span>
+              <select id="roiCollege" class="input"></select>
+            </label>
+            <div class="form-row">
+              <label class="field">
+                <span>Tuition (₹L / yr)</span>
+                <input id="roiTuition" type="number" step="0.1" value="2.5" class="input" />
+              </label>
+              <label class="field">
+                <span>Hostel (₹L / yr)</span>
+                <input id="roiHostel" type="number" step="0.1" value="0.9" class="input" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label class="field">
+                <span>Duration (Years)</span>
+                <input id="roiYears" type="number" min="1" max="7" value="4" class="input" />
+              </label>
+              <label class="field">
+                <span>Scholarship (₹L total)</span>
+                <input id="roiScholarship" type="number" step="0.1" value="0" class="input" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label class="field">
+                <span>Loan Rate (% p.a.)</span>
+                <input id="roiRate" type="number" step="0.1" value="9.0" class="input" />
+              </label>
+              <label class="field">
+                <span>Expected Avg (LPA)</span>
+                <input id="roiPackage" type="number" step="0.1" value="12.0" class="input" />
+              </label>
+            </div>
+          </div>
+          <div class="card card-navy" id="roiOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exams -->
+    <section class="section" id="exams">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Key Indian Entrance Exams</h2>
+            <p class="muted">Track eligibility, modes, and target degrees across national entrance tests.</p>
+          </div>
+        </div>
+        <div class="exam-grid" id="examGrid"></div>
+      </div>
+    </section>
+
+    <!-- UPI Counselling Booking -->
+    <section class="section section-alt" id="upi-booking">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="badge-emerald">1-ON-1 GUIDANCE</span>
+            <h2>Book Counselling via UPI</h2>
+            <p class="muted">Pay directly using GPay, PhonePe, Paytm, or BHIM on mobile. Verify payment proof via email.</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h3>Select Session Plan</h3>
+            <div class="plan-list" id="planList"></div>
+            <label class="field" id="customAmountWrap" hidden>
+              <span>Custom Amount (₹1 – ₹1,00,000)</span>
+              <input id="upiCustomAmount" type="number" min="1" max="100000" value="199" class="input" />
+            </label>
+            <div class="form-row">
+              <label class="field">
+                <span>Your Name *</span>
+                <input id="upiPayerName" type="text" class="input" placeholder="Student or parent name" />
+              </label>
+              <label class="field">
+                <span>Your Email *</span>
+                <input id="upiPayerEmail" type="email" class="input" placeholder="you@example.com" />
+              </label>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Payee UPI Configuration</h3>
+            <p class="muted small">Enter your real counselling/merchant UPI ID to generate a live <code>upi://pay</code> payment link.</p>
+            <label class="field">
+              <span>Payee UPI ID (e.g. name@bank)</span>
+              <input id="upiPayeeId" type="text" class="input" placeholder="Enter verified UPI ID" />
+            </label>
+            <label class="field">
+              <span>Payee Display Name</span>
+              <input id="upiPayeeName" type="text" class="input" value="NextStepEdu Counselling" />
+            </label>
+            <div id="upiError" class="error-box" hidden></div>
+            <div class="upi-actions">
+              <button id="upiPayBtn" type="button" class="btn btn-primary btn-full">Generate &amp; Open UPI App</button>
+              <button id="upiMailBtn" type="button" class="btn btn-outline btn-full">Email UTR Proof to Support</button>
+            </div>
+            <p class="muted small upi-note">
+              Note: Opening a UPI app link does not automatically verify payment settlement. Save your 12-digit UTR/screenshot and send confirmation to <a href="mailto:rahulmotla5005@gmail.com">rahulmotla5005@gmail.com</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand brand-light">
+          <span class="brand-mark">N</span>
+          <span class="brand-text">NextStep<span>Edu</span></span>
+        </div>
+        <p class="footer-sub">Your Education. Your Career. Your Next Step.</p>
+      </div>
+      <div class="footer-links">
+        <p>Support &amp; Enquiries: <a href="mailto:rahulmotla5005@gmail.com">rahulmotla5005@gmail.com</a></p>
+        <p class="footer-copy">Built for Indian students and parents · Android &amp; Web</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

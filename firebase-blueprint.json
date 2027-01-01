@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student profile stored privately per UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching path userId" },
+        "fullName": { "type": "string", "description": "Student display name" },
+        "email": { "type": "string", "format": "email", "description": "Google account email" },
+        "currentClass": { "type": "string", "description": "Current class or year (e.g., Class 10)" },
+        "targetStream": { "type": "string", "description": "Target stream or career area" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "fullName", "email", "currentClass", "targetStream", "createdAt", "updatedAt"]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "Cloud-synced college, exam, career, article, or scholarship bookmark.",
+      "type": "object",
+      "properties": {
+        "itemType": { "type": "string", "enum": ["COLLEGE", "EXAM", "ARTICLE", "CAREER", "SCHOLARSHIP"] },
+        "itemId": { "type": "integer", "description": "Local catalog item identifier" },
+        "savedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["itemType", "itemId", "savedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Student or parent counselling enquiry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Author Firebase Auth UID" },
+        "enquiryType": { "type": "string", "enum": ["Student", "Parent"] },
+        "fullName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "currentClassOrStream": { "type": "string" },
+        "targetGoal": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "enquiryType", "fullName", "email", "createdAt"]
+    },
+    "StreamResult": {
+      "title": "StreamResult",
+      "description": "Saved Class 10 Stream Selector quiz outcome.",
+      "type": "object",
+      "properties": {
+        "recommendedStream": { "type": "string" },
+        "fitScore": { "type": "integer" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["recommendedStream", "fitScore", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/savedItems/{itemKey}": {
+      "schema": { "$ref": "#/entities/SavedItem" },
+      "description": "User bookmarks synced across devices."
+    },
+    "/users/{userId}/streamResults/{resultId}": {
+      "schema": { "$ref": "#/entities/StreamResult" },
+      "description": "Saved Class 10 stream recommendation history."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Student and parent counselling enquiries accessible by owner and verified admin."
+    }
+  }
+}

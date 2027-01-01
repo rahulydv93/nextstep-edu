@@ -1,0 +1,141 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email_verified == true &&
+             request.auth.token.email == 'rahulmotla5005@gmail.com';
+    }
+
+    function isValidProfile(data, userId) {
+      return data.userId == userId &&
+             data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 100 &&
+             data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+             data.currentClass is string && data.currentClass.size() >= 1 && data.currentClass.size() <= 60 &&
+             data.targetStream is string && data.targetStream.size() >= 1 && data.targetStream.size() <= 80 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSavedItem(data) {
+      return data.itemType in ['COLLEGE', 'EXAM', 'ARTICLE', 'CAREER', 'SCHOLARSHIP'] &&
+             data.itemId is int && data.itemId >= 0 && data.itemId <= 10000000 &&
+             data.savedAt is timestamp && data.savedAt <= request.time;
+    }
+
+    function isValidStreamResult(data) {
+      return data.recommendedStream is string && data.recommendedStream.size() >= 1 && data.recommendedStream.size() <= 80 &&
+             data.fitScore is int && data.fitScore >= 0 && data.fitScore <= 100 &&
+             data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 400 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidEnquiry(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.enquiryType in ['Student', 'Parent'] &&
+             data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120 &&
+             data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+             (!('phone' in data) || (data.phone is string && data.phone.size() <= 30)) &&
+             (!('currentClassOrStream' in data) || (data.currentClassOrStream is string && data.currentClassOrStream.size() <= 100)) &&
+             (!('targetGoal' in data) || (data.targetGoal is string && data.targetGoal.size() <= 160)) &&
+             (!('message' in data) || (data.message is string && data.message.size() <= 1500)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    // 1. User Profile (PII strictly isolated to owner)
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'fullName', 'email', 'currentClass', 'targetStream', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'fullName', 'email', 'currentClass', 'targetStream', 'createdAt', 'updatedAt']) &&
+                       isValidProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'email', 'currentClass', 'targetStream', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // 2. Synced Bookmarks & Tracked Exams
+      match /savedItems/{itemKey} {
+        allow get: if isOwner(userId) && isValidId(itemKey);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(itemKey) &&
+                         incoming().keys().hasAll(['itemType', 'itemId', 'savedAt']) &&
+                         incoming().keys().hasOnly(['itemType', 'itemId', 'savedAt']) &&
+                         isValidSavedItem(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(itemKey) &&
+                         isValidSavedItem(incoming()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['itemType', 'itemId', 'savedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(itemKey);
+      }
+
+      // 3. Class 10 Stream Selector History
+      match /streamResults/{resultId} {
+        allow get: if isOwner(userId) && isValidId(resultId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(resultId) &&
+                         incoming().keys().hasAll(['recommendedStream', 'fitScore', 'summary', 'createdAt']) &&
+                         incoming().keys().hasOnly(['recommendedStream', 'fitScore', 'summary', 'createdAt']) &&
+                         isValidStreamResult(incoming());
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(resultId);
+      }
+    }
+
+    // 4. Student & Parent Enquiries (owner + verified admin rahulmotla5005@gmail.com)
+    match /enquiries/{enquiryId} {
+      allow get: if isSignedIn() && isValidId(enquiryId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+
+      allow create: if isSignedIn() &&
+                       isValidId(enquiryId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'enquiryType', 'fullName', 'email', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'enquiryType', 'fullName', 'email', 'phone', 'currentClassOrStream', 'targetGoal', 'message', 'createdAt']) &&
+                       isValidEnquiry(incoming());
+
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(enquiryId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+  }
+}

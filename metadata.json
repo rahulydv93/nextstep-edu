@@ -1,0 +1,6 @@
+{
+  "name": "NextStepEdu",
+  "description": "Your Education. Your Career. Your Next Step. Discover Indian colleges, entrance exams, scholarships, placements, career paths, and AI guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
